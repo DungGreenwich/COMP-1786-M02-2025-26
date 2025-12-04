@@ -1,0 +1,19 @@
+﻿using Microsoft.Maui.Controls;
+using Microsoft.Maui.Graphics;
+
+namespace Courseworks;
+
+public partial class HikeList : ContentPage
+{
+    App thisApp = Microsoft.Maui.Controls.Application.Current as App;
+    public HikeList()
+	{
+		InitializeComponent();
+        collectionView.ItemsSource = thisApp.HikeList;
+    }
+    private void collectionView_SelectionChanged(Object sender, SelectionChangedEventArgs e)
+    {
+        Hike selectedHike = (Hike)collectionView.SelectedItem;
+        Navigation.PushModalAsync(new HikeDetails(selectedHike), true);
+    }
+}

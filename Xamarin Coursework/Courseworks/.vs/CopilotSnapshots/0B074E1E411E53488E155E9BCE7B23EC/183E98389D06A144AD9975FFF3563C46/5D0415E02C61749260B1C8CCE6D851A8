@@ -1,0 +1,17 @@
+﻿using Microsoft.Maui.Graphics;
+
+namespace Courseworks;
+
+public partial class HikeDetails : ContentPage
+{
+    App thisApp = Microsoft.Maui.Controls.Application.Current as App;
+    public HikeDetails()
+	{
+		InitializeComponent();
+	}
+	public HikeDetails(Hike hike)
+	{
+		InitializeComponent();
+        gridHike.BindingContext = hike;
+    }
+}

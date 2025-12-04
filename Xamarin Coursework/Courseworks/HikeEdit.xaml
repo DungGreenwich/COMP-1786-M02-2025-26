@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Courseworks.HikeEdit"
+             Title="Edit Hike">
+    <ScrollView>
+        <VerticalStackLayout Padding="10" Spacing="12">
+            <Entry x:Name="txtName" Placeholder="Hike name" />
+            <Entry x:Name="txtLocation" Placeholder="Location" />
+            <Entry x:Name="txtNumberOfPeople" Placeholder="Number of People" Keyboard="Numeric" />
+            <DatePicker x:Name="dtpDate" />
+            <Entry x:Name="txtTravelLength" Placeholder="Distance" />
+            <Picker x:Name="cbxDifficulty">
+                <Picker.Items>
+                    <x:String>Easy</x:String>
+                    <x:String>Normal</x:String>
+                    <x:String>Hard</x:String>
+                </Picker.Items>
+            </Picker>
+            <HorizontalStackLayout Spacing="10">
+                <Label Text="Pets" VerticalOptions="Center" />
+                <CheckBox x:Name="chkPets" />
+                <Label Text="Parking" VerticalOptions="Center" />
+                <CheckBox x:Name="chkParking" />
+            </HorizontalStackLayout>
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Save" x:Name="btnSave" Clicked="btnSave_Clicked" />
+                <Button Text="Delete" x:Name="btnDelete" Clicked="btnDelete_Clicked" />
+                <Button Text="Cancel" Clicked="btnCancel_Clicked" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

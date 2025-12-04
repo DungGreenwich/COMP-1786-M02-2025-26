@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Courseworks.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+    Padding="10,0"
+    Spacing="20"
+    VerticalOptions="Start"
+    HorizontalOptions="FillAndExpand">
+            <Frame Padding="5" CornerRadius="4">
+                <Label Text="Hiking" HorizontalTextAlignment="Center"
+               TextColor="BlueViolet" FontSize="Title"/>
+            </Frame>
+            <HorizontalStackLayout HorizontalOptions="FillAndExpand">
+                <Label Text="Hike Name" VerticalOptions="Center" Margin="0,0,30,0"
+               HorizontalOptions="Start"/>
+
+                <Entry x:Name="txtName" HorizontalOptions="StartAndExpand"
+               Placeholder="Enter name" VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout HorizontalOptions="FillAndExpand">
+                <Label Text="Location" VerticalOptions="Center" Margin="0,0,30,0"
+                       HorizontalOptions="Start"/>
+
+                <Entry x:Name="txtLocation" HorizontalOptions="StartAndExpand"
+                       Placeholder="Enter place" VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout>
+                <Label Text="Hike Date" VerticalOptions="Center" Margin="0,0,30,0"/>
+                <DatePicker x:Name="dtpDateOfHike" Format="dd/MM/yyyy"/>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout HorizontalOptions="FillAndExpand" Spacing="10" VerticalOptions="Center">
+                <Label Text="Parking" VerticalOptions="Center" Margin="0,0,10,0"/>
+                <CheckBox x:Name="chkParking" VerticalOptions="Center" />
+                <Label Text="Pets Allowed" VerticalOptions="Center" Margin="20,0,10,0"/>
+                <CheckBox x:Name="chkPets" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+            <HorizontalStackLayout HorizontalOptions="FillAndExpand">
+                <Label Text="Numbers of people" VerticalOptions="Center" Margin="0,0,30,0"
+                       HorizontalOptions="Start"/>
+
+                <Entry x:Name="txtNumberPeople" Keyboard="Numeric" HorizontalOptions="StartAndExpand"
+                       Placeholder="Enter number" VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout HorizontalOptions="FillAndExpand">
+                <Label Text="Traveling Length" VerticalOptions="Center" Margin="0,0,30,0"
+                       HorizontalOptions="Start"/>
+
+                <Entry x:Name="txtTravelLength" HorizontalOptions="StartAndExpand"
+                       Placeholder="Enter length (e.g. 5 km)" VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout>
+                <Label Text="Difficulty" VerticalOptions="Center" Margin="0,0,30,0"/>
+                <Picker x:Name="cbxDifficulty" Title="Please select" HorizontalOptions="FillAndExpand" VerticalOptions="Center">
+                    <Picker.Items>
+                        <x:String>Easy</x:String>
+                        <x:String>Normal</x:String>
+                        <x:String>Hard</x:String>
+                    </Picker.Items>
+                </Picker>
+            </HorizontalStackLayout>
+            <Button x:Name="btnSubmit" Text="Submit" Clicked="btnSubmit_Clicked"
+                HorizontalOptions="Center"
+                SemanticProperties.Hint="Display info users selected"/>
+            <Button x:Name="btnView" Text="View Hike List" Clicked="btnView_Clicked" HorizontalOptions="Center"/>
+            <Button x:Name="btnLoad" Text="Load Hikes from DB" Clicked="btnLoad_Hike_Clicked" HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

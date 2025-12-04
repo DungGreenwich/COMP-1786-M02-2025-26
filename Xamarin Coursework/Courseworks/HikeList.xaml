@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Courseworks.HikeList"
+             Title="HikeList">
+    <ContentPage.ToolbarItems>
+        <!-- Three-dot corner button to delete all hikes -->
+        <ToolbarItem Text="⋮" Priority="0" Order="Primary" Clicked="OnDeleteAllClicked" />
+    </ContentPage.ToolbarItems>
+
+    <!-- Add a visible header with a colored Delete All button for easier testing -->
+    <Grid RowDefinitions="Auto,*" Padding="0">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Label Text="Hike List" FontSize="20" FontAttributes="Bold" VerticalOptions="Center" Margin="12" />
+        <Button x:Name="btnDeleteAllVisible" Text="Delete All" BackgroundColor="Tomato" TextColor="White" CornerRadius="6" Padding="10,6" Clicked="OnDeleteAllClicked" HorizontalOptions="End" Margin="12" Grid.Column="1" />
+
+        <CollectionView x:Name="collectionView" SelectionMode="Single" SelectionChanged="collectionView_SelectionChanged" Grid.Row="1">
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+                <Grid Padding="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Label Grid.Row="0" Grid.Column="0" Text="{Binding HikeName}" FontAttributes="Bold" TextColor="Chocolate"/>
+                    <Label Grid.Row="1" Grid.Column="1" Text="{Binding HikeDate,StringFormat='{0:dd/MM/yyyy}'}" FontAttributes="Bold" TextColor="Gray"/>
+                    <Label Grid.Row="2" Grid.Column="1" Text="{Binding Location}" FontAttributes="Bold" TextColor="Gray"/>
+                    <Label Grid.Row="3" Grid.Column="1" Text="{Binding NumberofPeople}" FontAttributes="Bold" TextColor="Gray"/>
+                    <Label Grid.Row="4" Grid.Column="1" Text="{Binding Distance}" FontAttributes="Bold" TextColor="Gray"/>
+                    <Label Grid.Row="5" Grid.Column="1" Text="{Binding Difficulty}" FontAttributes="Bold" TextColor="Gray"/>
+                    <Label Grid.Row="6" Grid.Column="1" Text="{Binding Pets}" FontAttributes="Bold" TextColor="Gray"/>
+                    <Label Grid.Row="7" Grid.Column="1" Text="{Binding ParkingAvailable}" FontAttributes="Bold" TextColor="Gray"/>
+                </Grid>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
